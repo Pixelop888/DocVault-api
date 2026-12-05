@@ -36,5 +36,5 @@ def get_document(id:int):
             return doc
     raise HTTPException(
         status_code=404,
-        detail="no document with this id was created"
+        detail="Document not found"
     )
