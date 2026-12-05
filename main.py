@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel,Field
 from datetime import datetime, timezone
 
@@ -28,3 +28,13 @@ def create(cr:DocumentCreate):
     Document["created_at"]=datetime.now(timezone.utc)
     item.append(Document)
     return Document
+
+@app.get("/documents/{id}",status_code=200)
+def get_document(id:int):
+    for doc in item:
+        if doc["id"] == id:
+            return doc
+    raise HTTPException(
+        status_code=404,
+        detail="no document with this id was created"
+    )
